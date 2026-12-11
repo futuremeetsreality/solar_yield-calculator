@@ -18,7 +18,9 @@
           "network_fee_net": "Netzentgelt netto (ct/kWh)",
           "taxes_net": "Steuern und Abgaben netto (ct/kWh)",
           "vat": "Mehrwertsteuer (%)",
-          "epex_adjustment": "EPEX Auf-/Abschlag (ct/kWh)"
+          "epex_adjustment": "EPEX Auf-/Abschlag (ct/kWh; nur ohne Spot-Regel)",
+          "epex_steiermark_spot": "Energie Steiermark: SonnenStrom Spot (nur bei rohem EPEX-Preis aktivieren)",
+          "epex_spot_min_fee_ct": "Spot-Mindestgebühr (ct/kWh; nur bei aktiver Spot-Regel)"
         }
       }
     },
@@ -37,7 +39,9 @@
           "network_fee_net": "Netzentgelt netto (ct/kWh)",
           "taxes_net": "Steuern und Abgaben netto (ct/kWh)",
           "vat": "Mehrwertsteuer (%)",
-          "epex_adjustment": "EPEX Auf-/Abschlag (ct/kWh)"
+          "epex_adjustment": "EPEX Auf-/Abschlag (ct/kWh; nur ohne Spot-Regel)",
+          "epex_steiermark_spot": "Energie Steiermark: SonnenStrom Spot (nur bei rohem EPEX-Preis aktivieren)",
+          "epex_spot_min_fee_ct": "Spot-Mindestgebühr (ct/kWh; nur bei aktiver Spot-Regel)"
         }
       }
     }

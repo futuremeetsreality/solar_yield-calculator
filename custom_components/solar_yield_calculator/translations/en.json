@@ -18,7 +18,9 @@
           "network_fee_net": "Network fee net (ct/kWh)",
           "taxes_net": "Taxes and charges net (ct/kWh)",
           "vat": "VAT (%)",
-          "epex_adjustment": "EPEX adjustment (ct/kWh)"
+          "epex_adjustment": "EPEX adjustment (ct/kWh; only without the Spot rule)",
+          "epex_steiermark_spot": "Energie Steiermark: SonnenStrom Spot (enable only with raw EPEX prices)",
+          "epex_spot_min_fee_ct": "Spot minimum fee (ct/kWh; only when the Spot rule is enabled)"
         }
       }
     },
@@ -37,7 +39,9 @@
           "network_fee_net": "Network fee net (ct/kWh)",
           "taxes_net": "Taxes and charges net (ct/kWh)",
           "vat": "VAT (%)",
-          "epex_adjustment": "EPEX adjustment (ct/kWh)"
+          "epex_adjustment": "EPEX adjustment (ct/kWh; only without the Spot rule)",
+          "epex_steiermark_spot": "Energie Steiermark: SonnenStrom Spot (enable only with raw EPEX prices)",
+          "epex_spot_min_fee_ct": "Spot minimum fee (ct/kWh; only when the Spot rule is enabled)"
         }
       }
     }

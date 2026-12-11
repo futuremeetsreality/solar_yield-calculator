@@ -26,6 +26,8 @@ from .const import (
     CONF_ENERGY_PRICE_NET_ENTITY,
     CONF_EPEX_ADJUSTMENT,
     CONF_EPEX_PRICE,
+    CONF_EPEX_SPOT_MIN_FEE_CT,
+    CONF_EPEX_STEIERMARK_SPOT,
     CONF_EPEX_UNIT,
     CONF_GRID_EXPORT_POWER,
     CONF_GRID_IMPORT_POWER,
@@ -36,6 +38,8 @@ from .const import (
     CONF_VAT,
     DEFAULT_ENERGY_PRICE_NET,
     DEFAULT_EPEX_ADJUSTMENT,
+    DEFAULT_EPEX_SPOT_MIN_FEE_CT,
+    DEFAULT_EPEX_STEIERMARK_SPOT,
     DEFAULT_NETWORK_FEE_NET,
     DEFAULT_TAXES_NET,
     DEFAULT_VAT,
@@ -140,6 +144,8 @@ class SolarYieldAccounting:
                 CONF_GRID_EXPORT_POWER,
                 CONF_GRID_TO_BATTERY_ENERGY,
                 CONF_EPEX_PRICE,
+    CONF_EPEX_SPOT_MIN_FEE_CT,
+    CONF_EPEX_STEIERMARK_SPOT,
             )
         }
         energy_price_entity = self._configured_entity(CONF_ENERGY_PRICE_NET_ENTITY)
@@ -444,6 +450,11 @@ class SolarYieldAccounting:
             raw,
             str(self.entry.data[CONF_EPEX_UNIT]),
             self._option(CONF_EPEX_ADJUSTMENT, DEFAULT_EPEX_ADJUSTMENT),
+            steiermark_spot=bool(self.entry.options.get(
+                CONF_EPEX_STEIERMARK_SPOT,
+                self.entry.data.get(CONF_EPEX_STEIERMARK_SPOT, DEFAULT_EPEX_STEIERMARK_SPOT),
+            )),
+            spot_min_fee_ct=self._option(CONF_EPEX_SPOT_MIN_FEE_CT, DEFAULT_EPEX_SPOT_MIN_FEE_CT),
         )
 
     def _configured_entity(self, key: str) -> str | None:

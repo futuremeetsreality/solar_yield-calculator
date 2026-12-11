@@ -1,7 +1,7 @@
 """Constants for Solar Yield Calculator."""
 
 DOMAIN = "solar_yield_calculator"
-VERSION = "0.1.5"
+VERSION = "0.1.6"
 
 CONF_HOUSE_LOAD = "house_load"
 CONF_GRID_IMPORT_POWER = "grid_import_power"
@@ -17,6 +17,8 @@ CONF_NETWORK_FEE_NET = "network_fee_net"
 CONF_TAXES_NET = "taxes_net"
 CONF_VAT = "vat"
 CONF_EPEX_ADJUSTMENT = "epex_adjustment"
+CONF_EPEX_STEIERMARK_SPOT = "epex_steiermark_spot"
+CONF_EPEX_SPOT_MIN_FEE_CT = "epex_spot_min_fee_ct"
 
 EPEX_UNIT_EUR_KWH = "EUR/kWh"
 EPEX_UNIT_CT_KWH = "ct/kWh"
@@ -28,6 +30,9 @@ DEFAULT_NETWORK_FEE_NET = 10.0
 DEFAULT_TAXES_NET = 4.0
 DEFAULT_VAT = 20.0
 DEFAULT_EPEX_ADJUSTMENT = 0.0
+DEFAULT_EPEX_STEIERMARK_SPOT = False
+DEFAULT_EPEX_SPOT_MIN_FEE_CT = 1.2
+STEIERMARK_SPOT_FEE_FRACTION = 0.20
 
 DATA_ACCOUNTING = "accounting"
 STORAGE_VERSION = 1

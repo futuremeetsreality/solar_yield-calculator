@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from .const import DEFAULT_EPEX_SPOT_MIN_FEE_CT, STEIERMARK_SPOT_FEE_FRACTION
+
 
 def gross_grid_price_eur_kwh(
     energy_price_net_ct: float,
@@ -44,9 +46,16 @@ def effective_epex_price_eur_kwh(
     value: float,
     unit: str,
     adjustment_ct_kwh: float,
+    *,
+    steiermark_spot: bool = False,
+    spot_min_fee_ct: float = DEFAULT_EPEX_SPOT_MIN_FEE_CT,
 ) -> float:
-    """Return effective EPEX remuneration after an adjustment."""
-    return normalize_epex_price_eur_kwh(value, unit) + adjustment_ct_kwh / 100.0
+    """Return the export price after the selected, mutually exclusive adjustment."""
+    price = normalize_epex_price_eur_kwh(value, unit)
+    if steiermark_spot:
+        fee = max(abs(price) * STEIERMARK_SPOT_FEE_FRACTION, spot_min_fee_ct / 100.0)
+        return price - fee
+    return price + adjustment_ct_kwh / 100.0
 
 
 def self_supply_power_kw(

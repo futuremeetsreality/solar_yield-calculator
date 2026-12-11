@@ -2,9 +2,9 @@
 
 Custom Home Assistant integration for transparent PV yield and savings calculations.
 
-> Development status: **0.1.5-dev** — no public release yet.
+> Development status: **0.1.6-dev** — no public release yet.
 
-## Current 0.1.5 development scope
+## Current 0.1.6 development scope
 
 - UI based setup through Home Assistant Config Flow.
 - Source entity selection for house load, grid import/export, battery output, grid-to-battery energy and EPEX price.
@@ -37,6 +37,14 @@ Example for the current project setup:
 The effective value used by the calculator is exposed as:
 
 `sensor.solar_yield_calculator_effective_energy_price_net`
+
+## Energie Steiermark: SonnenStrom Spot
+
+The optional setting **Energie Steiermark: SonnenStrom Spot** is disabled by default, including for existing installations. Open the integration options to enable it. Enable it **only** if the selected price entity supplies the raw Austrian EPEX Day-Ahead price and updates each quarter-hour. If your source already deducts the fee, leave this option off to avoid charging it twice.
+
+The export price in ct/kWh is `raw EPEX - max(20% × abs(raw EPEX), minimum fee)`. The minimum defaults to 1.20 ct/kWh and can be changed to match a later contractual notice. At +10, +3, 0 and −10 ct/kWh the default calculation yields +8, +1.8, −1.2 and −12 ct/kWh, respectively. Negative prices remain negative. The fixed EPEX adjustment is ignored while this mode is active. The formula applies to the live export price and newly recorded export revenue; it does not change import prices, reset totals, or recalculate recorded intervals. Allow the current quarter to finish before enabling for a cleaner comparison. Meter charges are separate and are not deducted here.
+
+[Supplier tariff sheet, page 2](https://www.e-steiermark.com/fileadmin/user_upload/downloads/E-Steiermark_Tarifblatt_SonnenStrom_Spot.pdf#page=2)
 
 ## Accounting model
 

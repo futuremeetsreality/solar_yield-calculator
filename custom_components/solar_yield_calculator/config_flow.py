@@ -16,6 +16,8 @@ from .const import (
     CONF_ENERGY_PRICE_NET_ENTITY,
     CONF_EPEX_ADJUSTMENT,
     CONF_EPEX_PRICE,
+    CONF_EPEX_SPOT_MIN_FEE_CT,
+    CONF_EPEX_STEIERMARK_SPOT,
     CONF_EPEX_UNIT,
     CONF_GRID_EXPORT_POWER,
     CONF_GRID_IMPORT_POWER,
@@ -26,6 +28,8 @@ from .const import (
     CONF_VAT,
     DEFAULT_ENERGY_PRICE_NET,
     DEFAULT_EPEX_ADJUSTMENT,
+    DEFAULT_EPEX_SPOT_MIN_FEE_CT,
+    DEFAULT_EPEX_STEIERMARK_SPOT,
     DEFAULT_NETWORK_FEE_NET,
     DEFAULT_TAXES_NET,
     DEFAULT_VAT,
@@ -85,6 +89,8 @@ class SolarYieldCalculatorConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 vol.Required(CONF_TAXES_NET, default=DEFAULT_TAXES_NET): _number_selector(0, 100, 0.01),
                 vol.Required(CONF_VAT, default=DEFAULT_VAT): _number_selector(0, 30, 0.1),
                 vol.Required(CONF_EPEX_ADJUSTMENT, default=DEFAULT_EPEX_ADJUSTMENT): _number_selector(-50, 50, 0.01),
+                vol.Required(CONF_EPEX_STEIERMARK_SPOT, default=DEFAULT_EPEX_STEIERMARK_SPOT): selector.BooleanSelector(),
+                vol.Required(CONF_EPEX_SPOT_MIN_FEE_CT, default=DEFAULT_EPEX_SPOT_MIN_FEE_CT): _number_selector(0, 100, 0.01),
             }
         )
         return self.async_show_form(step_id="user", data_schema=schema)
@@ -132,6 +138,13 @@ class SolarYieldCalculatorOptionsFlow(config_entries.OptionsFlow):
                 vol.Required(CONF_TAXES_NET, default=self._value(CONF_TAXES_NET, DEFAULT_TAXES_NET)): _number_selector(0, 100, 0.01),
                 vol.Required(CONF_VAT, default=self._value(CONF_VAT, DEFAULT_VAT)): _number_selector(0, 30, 0.1),
                 vol.Required(CONF_EPEX_ADJUSTMENT, default=self._value(CONF_EPEX_ADJUSTMENT, DEFAULT_EPEX_ADJUSTMENT)): _number_selector(-50, 50, 0.01),
+                vol.Required(CONF_EPEX_STEIERMARK_SPOT, default=bool(self._entry.options.get(
+                    CONF_EPEX_STEIERMARK_SPOT,
+                    self._entry.data.get(CONF_EPEX_STEIERMARK_SPOT, DEFAULT_EPEX_STEIERMARK_SPOT),
+                ))): selector.BooleanSelector(),
+                vol.Required(CONF_EPEX_SPOT_MIN_FEE_CT, default=self._value(
+                    CONF_EPEX_SPOT_MIN_FEE_CT, DEFAULT_EPEX_SPOT_MIN_FEE_CT,
+                )): _number_selector(0, 100, 0.01),
             }
         )
         return self.async_show_form(step_id="init", data_schema=schema)
