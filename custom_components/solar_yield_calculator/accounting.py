@@ -144,8 +144,6 @@ class SolarYieldAccounting:
                 CONF_GRID_EXPORT_POWER,
                 CONF_GRID_TO_BATTERY_ENERGY,
                 CONF_EPEX_PRICE,
-    CONF_EPEX_SPOT_MIN_FEE_CT,
-    CONF_EPEX_STEIERMARK_SPOT,
             )
         }
         energy_price_entity = self._configured_entity(CONF_ENERGY_PRICE_NET_ENTITY)
