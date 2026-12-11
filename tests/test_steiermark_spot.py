@@ -2,6 +2,7 @@
 
 import asyncio
 from types import SimpleNamespace
+from unittest.mock import AsyncMock, Mock
 
 import pytest
 
@@ -50,6 +51,7 @@ def _accounting(raw, data=None, options=None):
             "house_load": "sensor.house",
             "grid_import_power": "sensor.import",
             "grid_export_power": "sensor.export",
+            "grid_to_battery_energy": "sensor.battery_energy",
             **(data or {}),
         },
         options=options or {},
@@ -103,3 +105,21 @@ def test_ha_options_form_defaults_and_submission():
     assert normalized["epex_spot_min_fee_ct"] == 1.2
     normalized["epex_steiermark_spot"] = True
     assert asyncio.run(flow.async_step_init(normalized))["data"]["epex_steiermark_spot"] is True
+
+def test_legacy_entry_can_start_without_new_tariff_settings(monkeypatch):
+    from custom_components.solar_yield_calculator import accounting as module
+
+    a = _accounting(10)
+    a.last = QuarterTotals()
+    a._unsubs = []
+    a.store = SimpleNamespace(async_load=AsyncMock(return_value=None))
+    a._async_save = AsyncMock()
+    source_hook = Mock(return_value=Mock())
+    monkeypatch.setattr(module, "async_track_state_change_event", source_hook)
+    monkeypatch.setattr(module, "async_track_time_interval", Mock(return_value=Mock()))
+    asyncio.run(a.async_start())
+    assert source_hook.call_args.args[1] == {
+        "sensor.house", "sensor.import", "sensor.export",
+        "sensor.battery_energy", "sensor.market",
+    }
+    assert a.live.epex_eur_kwh == pytest.approx(0.09)
